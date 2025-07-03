@@ -1,0 +1,8 @@
+2. PocketMama – rotating savings group (ROSCA) app
+Need: Informal “vikoba” groups still track contributions on paper.
+
+Core features: Mobile-money wallet sync, automated contribution reminders, payout randomizer, dispute-resolution ledger, Swahili voice notes for low-literacy users.
+
+Why Windsurf: Quickly scaffold a React Native front-end and integrate M-Pesa APIs with the IDE’s built-in OAuth snippets.
+
+Monetization: Transaction fee, white-label SaaS for SACCOs.
