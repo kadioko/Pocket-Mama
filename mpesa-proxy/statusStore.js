@@ -1,28 +1,32 @@
-// Simple file-based status store for demo reliability
-const fs = require('fs');
+const fs = require('fs/promises');
 const path = require('path');
+
 const STORE_FILE = path.join(__dirname, 'mpesa-status.json');
 
-function loadStore() {
+async function loadStore() {
   try {
-    return JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));
-  } catch {
+    const raw = await fs.readFile(STORE_FILE, 'utf8');
+    return JSON.parse(raw);
+  } catch (err) {
+    if (err.code !== 'ENOENT') {
+      console.error(JSON.stringify({ level: 'error', msg: 'Failed to load status store', error: err.message }));
+    }
     return {};
   }
 }
 
-function saveStore(store) {
-  fs.writeFileSync(STORE_FILE, JSON.stringify(store, null, 2), 'utf8');
+async function saveStore(store) {
+  await fs.writeFile(STORE_FILE, JSON.stringify(store, null, 2), 'utf8');
 }
 
-function setStatus(checkoutRequestId, status, raw) {
-  const store = loadStore();
+async function setStatus(checkoutRequestId, status, raw) {
+  const store = await loadStore();
   store[checkoutRequestId] = { status, raw, updated: new Date().toISOString() };
-  saveStore(store);
+  await saveStore(store);
 }
 
-function getStatus(checkoutRequestId) {
-  const store = loadStore();
+async function getStatus(checkoutRequestId) {
+  const store = await loadStore();
   return store[checkoutRequestId] || null;
 }
 
